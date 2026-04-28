@@ -1,0 +1,4 @@
+---
+- name: SSH restarted
+  debug:
+    msg: "SSH service restarted successfully"

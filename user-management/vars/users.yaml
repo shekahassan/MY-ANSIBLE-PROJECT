@@ -1,0 +1,24 @@
+users:
+  - username: alice
+    password: "$6$salt$abcdefghijklmnopqrstuvwxyz1234567890"
+    group: engineers
+    admin: true
+    pub_key: "files/keys/alice.pub"
+
+  - username: bob
+    password: "$6$salt$zyxwvutsrqponmlkjihgfedcba9876543210"
+    group: engineers
+    admin: false
+    pub_key: "files/keys/bob.pub"
+
+  - username: charlie
+    password: "$6$salt$1234567890abcdefghijklmnopqrstuvwxyz"
+    group: engineers
+    admin: true
+    pub_key: "files/keys/charlie.pub"
+
+  - username: diana
+    password: "$6$salt$abcdef1234567890zyxwvutsrqponmlkjih"
+    group: engineers
+    admin: false
+    pub_key: "files/keys/diana.pub"

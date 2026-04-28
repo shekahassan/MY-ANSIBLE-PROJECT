@@ -1,0 +1,29 @@
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+
+# Ignore SSH keys
+*.pem
+*.key
+!/user-management/files/keys/*.pub
+
+# Ignore OS files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore Ansible logs
+*.log

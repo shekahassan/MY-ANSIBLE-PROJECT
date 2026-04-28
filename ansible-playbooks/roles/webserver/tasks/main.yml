@@ -1,0 +1,66 @@
+---
+- name: Update apt package cache
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Install Git
+  apt:
+    name: git
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install curl and wget
+  apt:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - curl
+    - wget
+  when: ansible_os_family == "Debian"
+
+- name: Start and enable Nginx
+  systemd:
+    name: nginx
+    state: started
+    enabled: yes
+  notify: Restart nginx
+
+- name: Install Apache on RedHat systems
+  yum:
+    name: "*"
+    state: latest
+  when: ansible_os_family == "RedHat"
+
+- name: Install Apache HTTP Server on RedHat
+  yum:
+    name: httpd
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Install Git on RedHat
+  yum:
+    name: git
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Install development tools on RedHat
+  yum:
+    name: "@Development tools"
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Start and enable Apache service on RedHat
+  systemd:
+    name: httpd
+    state: started
+    enabled: yes
+  when: ansible_os_family == "RedHat"
+  notify: Restart httpd

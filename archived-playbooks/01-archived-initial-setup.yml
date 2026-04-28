@@ -1,0 +1,22 @@
+
+---
+- name: Archived - Initial webserver setup
+  hosts: webserver
+  become: yes
+  tasks:
+    - name: Update packages (archived version)
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+
+    - name: Install basic utilities (archived)
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - curl
+        - wget
+        - vim
+        - htop
+      when: ansible_os_family == "Debian"

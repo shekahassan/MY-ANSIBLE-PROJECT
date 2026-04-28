@@ -1,0 +1,13 @@
+---
+# Main site playbook using roles
+- name: Configure webservers
+  hosts: webserver
+  become: yes
+  roles:
+    - webserver
+
+- name: Manage users across all hosts
+  hosts: all
+  become: yes
+  roles:
+    - user_management

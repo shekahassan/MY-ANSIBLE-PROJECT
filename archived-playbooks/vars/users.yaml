@@ -1,0 +1,24 @@
+users:
+  - username: engineer_dev1
+    password: "$6$archived_salt_1"
+    group: engineers
+    admin: false
+    pub_key: "files/keys/engineer_dev1.pub"
+    emp_id: "E001"
+    department: "Backend"
+
+  - username: engineer_dev2
+    password: "$6$archived_salt_2"
+    group: engineers
+    admin: false
+    pub_key: "files/keys/engineer_dev2.pub"
+    emp_id: "E002"
+    department: "Frontend"
+
+  - username: shekah
+    password: "$6$archived_salt_3"
+    group: engineers
+    admin: false
+    pub_key: "files/keys/shekah.pub"
+    emp_id: "E003"
+    department: "DevOps"

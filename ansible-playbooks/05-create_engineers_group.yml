@@ -1,0 +1,54 @@
+---
+- name: Create engineers group and users with password authentication
+  hosts: all
+  become: yes
+  vars:
+    engineers_users:
+      - { username: 'engineer1', uid: 3000 }
+      - { username: 'engineer2', uid: 3001 }
+      - { username: 'engineer3', uid: 3002 }
+      - { username: 'engineer4', uid: 3003 }
+      - { username: 'engineer5', uid: 3004 }
+      - { username: 'dev_lead', uid: 3010 }
+      - { username: 'sys_admin', uid: 3011 }
+      - { username: 'devops_engineer', uid: 3012 }
+
+  tasks:
+    - name: Create engineers group
+      group:
+        name: engineers
+        state: present
+
+    - name: Create engineers users with unique UIDs
+      user:
+        name: "{{ item.username }}"
+        uid: "{{ item.uid }}"
+        group: engineers
+        shell: /bin/bash
+        password: "{{ 'Engineers@123' | password_hash('sha512') }}"
+        state: present
+      loop: "{{ engineers_users }}"
+
+    - name: Force password change on first login
+      command: "chage -d 0 {{ item.username }}"
+      loop: "{{ engineers_users }}"
+      ignore_errors: yes
+
+    - name: Enable password authentication in SSH config
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^PasswordAuthentication'
+        line: 'PasswordAuthentication yes'
+        state: present
+        backup: yes
+
+    - name: Restart SSH service
+      systemd:
+        name: sshd
+        state: restarted
+        daemon_reload: yes
+
+    - name: Display created users
+      debug:
+        msg: "Created user {{ item.username }} with UID {{ item.uid }}"
+      loop: "{{ engineers_users }}"

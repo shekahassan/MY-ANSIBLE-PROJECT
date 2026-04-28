@@ -1,0 +1,30 @@
+---
+- name: Test connectivity and gather system facts
+  hosts: all
+  gather_facts: yes
+  tasks:
+    - name: Ping all hosts
+      ping:
+      register: ping_result
+
+    - name: Display ping results
+      debug:
+        msg: "Host {{ inventory_hostname }} is reachable"
+
+    - name: Gather system facts
+      setup:
+      register: system_facts
+
+    - name: Display system information
+      debug:
+        msg: |
+          Hostname: {{ ansible_hostname }}
+          OS Family: {{ ansible_os_family }}
+          Distribution: {{ ansible_distribution }}
+          Kernel: {{ ansible_kernel }}
+          IP Address: {{ ansible_default_ipv4.address }}
+
+    - name: Check if hosts are up
+      fail:
+        msg: "Host {{ inventory_hostname }} failed connectivity check"
+      when: ping_result.ping != "pong"

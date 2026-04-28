@@ -1,0 +1,32 @@
+---
+- name: Copy configuration files to remote hosts
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure destination config directory exists
+      file:
+        path: /opt/myapp/config
+        state: directory
+        mode: '0755'
+
+    - name: Copy playbook files to remote hosts
+      copy:
+        src: "{{ item }}"
+        dest: /opt/myapp/config/
+        mode: '0644'
+        owner: root
+        group: root
+      loop:
+        - "01-install_webserver_packages.yml"
+        - "02-install_web_services.yml"
+      ignore_errors: yes
+
+    - name: Set proper permissions on copied files
+      file:
+        path: /opt/myapp/config
+        mode: '0755'
+        recurse: yes
+
+    - name: Display copy status
+      debug:
+        msg: "Configuration files copied successfully"

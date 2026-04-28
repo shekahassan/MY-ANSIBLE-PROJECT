@@ -1,0 +1,58 @@
+---
+# 🔹 Create groups (if not exist)
+- name: Ensure groups exist
+  group:
+    name: "{{ item.group }}"
+    state: present
+  loop: "{{ users }}"
+  tags: user_management
+
+# 🔹 Create users
+- name: Create users with password
+  user:
+    name: "{{ item.username }}"
+    password: "{{ item.password }}"
+    group: "{{ item.group }}"
+    create_home: yes
+    shell: /bin/bash
+    state: present
+  loop: "{{ users }}"
+  tags: user_management
+
+# 🔹 Grant sudo access (ONLY if admin = true)
+- name: Add admin users to sudo group
+  user:
+    name: "{{ item.username }}"
+    groups: sudo
+    append: yes
+  when: item.admin == true
+  loop: "{{ users }}"
+  tags: user_management
+
+# 🔹 Deploy SSH public keys
+- name: Create .ssh directory for users
+  file:
+    path: "/home/{{ item.username }}/.ssh"
+    state: directory
+    owner: "{{ item.username }}"
+    group: "{{ item.group }}"
+    mode: '0700'
+  loop: "{{ users }}"
+  tags: user_management
+
+- name: Add SSH keys for users
+  authorized_key:
+    user: "{{ item.username }}"
+    key: "{{ lookup('file', item.pub_key) }}"
+    state: present
+  loop: "{{ users }}"
+  tags: user_management
+
+# 🔹 Restart SSH service
+- name: Restart SSH service
+  systemd:
+    name: sshd
+    state: restarted
+    daemon_reload: yes
+  notify: SSH restarted
+  tags: user_management
